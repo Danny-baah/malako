@@ -1255,7 +1255,8 @@ function initInteractiveConfigurator() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(inquiryPayload)
-        }).catch(() => {});
+        }).then(r => { if (!r.ok) console.warn('[contact] HTTP', r.status); })
+          .catch(err => console.error('[contact] Netzwerkfehler:', err));
       }
     } catch (e) {}
 
@@ -2088,7 +2089,8 @@ function initStoerungForm() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
-        }).catch(() => {});
+        }).then(r => { if (!r.ok) console.warn('[contact] HTTP', r.status); })
+          .catch(err => console.error('[contact] Netzwerkfehler:', err));
       }
     } catch (e) {}
 
@@ -2695,7 +2697,8 @@ function initCallbackModal() {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(callbackPayload)
-            }).catch(() => {});
+            }).then(r => { if (!r.ok) console.warn('[contact] HTTP', r.status); })
+          .catch(err => console.error('[contact] Netzwerkfehler:', err));
           }
         } catch (e) {}
 

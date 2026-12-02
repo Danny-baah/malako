@@ -1,0 +1,16 @@
+{
+  "name": "malako",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Elektrotechnik Malawko GmbH — Website (statisch) mit Vercel-API für Formularversand via Resend",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "resend": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
