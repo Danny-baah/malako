@@ -69,7 +69,7 @@ body {
   color: var(--color-primary-text);
   background-color: var(--color-cream);
   line-height: 1.45;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100vh;
 }
@@ -1838,6 +1838,7 @@ img, picture {
   display: flex;
   flex-direction: column;
   position: relative;
+  height: 100%;
 }
 
 .step-num-badge {
@@ -1869,15 +1870,16 @@ img, picture {
   display: none;
 }
 
-.step-card-body {
+.process-step-card .step-card-body {
   background-color: #F8F5EE;
   border-radius: 18px;
   border: 1px solid rgba(0, 0, 0, 0.05);
-  padding: 22px 16px 24px 16px;
+  padding: 24px 20px 26px 20px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 180px;
+  flex: 1;
+  min-height: 196px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
@@ -1911,15 +1913,15 @@ img, picture {
   stroke: #FFFFFF;
 }
 
-.step-title {
-  font-size: 0.95rem;
+.process-step-card .step-title {
+  font-size: 0.96rem;
   font-weight: 800;
   color: var(--color-primary-text);
   margin-bottom: 8px;
   line-height: 1.3;
 }
 
-.step-text {
+.process-step-card .step-text {
   font-size: 0.82rem;
   color: #666666;
   line-height: 1.55;
@@ -6573,7 +6575,7 @@ a.direct-card-value:hover {
   display: none;
 }
 
-.step-card-body {
+.step-process-card .step-card-body {
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -6600,7 +6602,7 @@ a.direct-card-value:hover {
   transform: scale(1.06);
 }
 
-.step-title {
+.step-process-card .step-title {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 16.5px;
   font-weight: 700;
@@ -6608,7 +6610,7 @@ a.direct-card-value:hover {
   margin: 0;
 }
 
-.step-desc {
+.step-process-card .step-desc {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 13.5px;
   line-height: 1.5;
@@ -6821,9 +6823,9 @@ a.direct-card-value:hover {
    Comprehensive hero, navbar, layout, and component responsive optimizations
    ========================================================================== */
 @media (max-width: 768px) {
-  /* 0. Prevent Horizontal Page Overflow on Mobile */
+  /* 0. Prevent Horizontal Page Overflow on Mobile without breaking position:sticky */
   html, body {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     max-width: 100vw !important;
     width: 100% !important;
   }
@@ -7379,7 +7381,7 @@ a.direct-card-value:hover {
     display: none !important;
   }
   .step-process-card {
-    padding: 20px 16px !important;
+    padding: 22px 18px !important;
   }
 
   /* 10. Section 06 Einsatzgebiet */

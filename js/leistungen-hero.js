@@ -59,6 +59,10 @@
           loadedFrames[index] = img;
           loadedCount++;
           updateLoadingProgress();
+          // Redraw immediately if user is already viewing near this frame
+          if (Math.abs(index - Math.round(currentFrame)) <= 3) {
+            renderCurrentFrame();
+          }
           // Hide fallback image once first frame is ready
           if (index === 0 && fallbackImg) {
             fallbackImg.style.opacity = '0';
@@ -110,13 +114,18 @@
   }
 
   // Resize canvas to full viewport with Retina DPR support
+  let lastCanvasW = 0;
+  let lastCanvasH = 0;
   function resizeCanvas() {
     if (!canvas) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+    const w = Math.round(window.innerWidth * dpr);
+    const h = Math.round(window.innerHeight * dpr);
+    if (w === lastCanvasW && h === lastCanvasH) return;
+    lastCanvasW = w;
+    lastCanvasH = h;
+    canvas.width = w;
+    canvas.height = h;
     renderCurrentFrame();
   }
 
@@ -188,16 +197,16 @@
     const op1 = calcOpacity(progress, -0.05, 0.0, 0.14, 0.22);
     applyStageStyle(stage1, op1, 24);
 
-    // Stage 2: Durchdacht geplant. [0.24 to 0.48]
-    const op2 = calcOpacity(progress, 0.23, 0.30, 0.42, 0.49);
+    // Stage 2: Durchdacht geplant. [0.23 to 0.48]
+    const op2 = calcOpacity(progress, 0.22, 0.29, 0.41, 0.48);
     applyStageStyle(stage2, op2, 30);
 
-    // Stage 3: Präzise umgesetzt. [0.50 to 0.74]
-    const op3 = calcOpacity(progress, 0.50, 0.57, 0.68, 0.75);
+    // Stage 3: Präzise umgesetzt. [0.49 to 0.74]
+    const op3 = calcOpacity(progress, 0.48, 0.55, 0.67, 0.74);
     applyStageStyle(stage3, op3, 30);
 
-    // Stage 4: Die passende Lösung für Ihr Vorhaben. [0.76 to 0.98]
-    const op4 = calcOpacity(progress, 0.76, 0.83, 0.94, 0.99);
+    // Stage 4: Die passende Lösung für Ihr Vorhaben. [0.75 to 1.00] — stays visible cleanly until track unpins
+    const op4 = calcOpacity(progress, 0.74, 0.82, 1.02, 1.05);
     applyStageStyle(stage4, op4, 28);
   }
 
