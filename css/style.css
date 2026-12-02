@@ -152,8 +152,9 @@ img, picture {
   border: 1px solid var(--glass-border-light);
   border-radius: 9999px;
   box-shadow: var(--shadow-nav);
-  padding: 4px 6px 4px 5px;
-  height: 54px;
+  padding: 5px 8px 5px 6px;
+  min-height: 58px;
+  height: auto;
   transition: all var(--transition-smooth);
 }
 
@@ -397,6 +398,14 @@ img, picture {
   gap: 6px;
 }
 
+#contactDropdown {
+  width: 300px;
+}
+
+#contactDropdown .dropdown-inner {
+  grid-template-columns: 1fr;
+}
+
 .dropdown-item {
   display: flex;
   align-items: flex-start;
@@ -537,6 +546,62 @@ img, picture {
   background-color: var(--color-orange-hover);
   transform: translateY(-1px);
   box-shadow: 0 5px 16px rgba(217, 84, 30, 0.45);
+}
+
+/* Navbar Vertical Social Action Stack (WhatsApp Green + Facebook Blue below it) */
+.nav-social-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.btn-nav-whatsapp,
+.btn-nav-facebook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  height: 23px;
+  padding: 0 11px;
+  border-radius: 9999px;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.btn-nav-whatsapp {
+  background-color: #25D366;
+  box-shadow: 0 2px 7px rgba(37, 211, 102, 0.32);
+}
+
+.btn-nav-whatsapp:hover {
+  background-color: #1EBE57;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.45);
+}
+
+.btn-nav-facebook {
+  background-color: #1877F2;
+  box-shadow: 0 2px 7px rgba(24, 119, 242, 0.3);
+}
+
+.btn-nav-facebook:hover {
+  background-color: #1464CC;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.45);
+}
+
+.btn-nav-whatsapp svg,
+.btn-nav-facebook svg {
+  flex-shrink: 0;
 }
 
 /* Mobile Hamburger Button (Hidden on Desktop) */
@@ -1245,7 +1310,8 @@ img, picture {
 
   .liquid-navbar {
     padding: 4px 8px;
-    height: 48px;
+    min-height: 52px;
+    height: auto;
     justify-content: space-between;
   }
 
@@ -3974,6 +4040,11 @@ a.direct-card-value:hover {
 /* ==========================================================================
    33. KONTAKT PAGE: 6-STEP INTERACTIVE PROJECT CONFIGURATOR
    ========================================================================== */
+#projektanfrage,
+#configuratorCard {
+  scroll-margin-top: 96px;
+}
+
 .projektanfrage-section {
   position: relative;
   background-color: #F8F5EE;
@@ -4871,7 +4942,12 @@ a.direct-card-value:hover {
 }
 
 @media (max-width: 768px) {
-  .projektanfrage-section {
+  #projektanfrage,
+#configuratorCard {
+  scroll-margin-top: 96px;
+}
+
+.projektanfrage-section {
     padding: 60px 16px 80px 16px !important;
   }
   .configurator-card {
@@ -6812,13 +6888,51 @@ a.direct-card-value:hover {
   .nav-actions .nav-divider {
     display: none !important;
   }
-  /* WhatsApp button on mobile navbar */
+  /* WhatsApp & Facebook vertical stack on mobile navbar */
+  .nav-actions .nav-social-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    flex-shrink: 0 !important;
+  }
+  .nav-actions .btn-nav-whatsapp,
+  .nav-actions .btn-nav-facebook {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    color: #FFFFFF !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    padding: 0 9px !important;
+    height: 21px !important;
+    border-radius: 9999px !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: all var(--transition-fast) !important;
+  }
+  .nav-actions .btn-nav-whatsapp {
+    background-color: #25D366 !important;
+    box-shadow: 0 2px 6px rgba(37, 211, 102, 0.3) !important;
+  }
+  .nav-actions .btn-nav-facebook {
+    background-color: #1877F2 !important;
+    box-shadow: 0 2px 6px rgba(24, 119, 242, 0.3) !important;
+  }
+  .nav-actions .btn-nav-whatsapp svg,
+  .nav-actions .btn-nav-facebook svg {
+    width: 11px !important;
+    height: 11px !important;
+    flex-shrink: 0 !important;
+  }
   .nav-actions .btn-call-orange {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 4px !important;
-    background-color: var(--color-orange) !important;
+    background-color: #25D366 !important;
     color: var(--color-white) !important;
     font-size: 0.74rem !important;
     font-weight: 700 !important;
@@ -6826,7 +6940,7 @@ a.direct-card-value:hover {
     height: 34px !important;
     border-radius: 9999px !important;
     white-space: nowrap !important;
-    box-shadow: 0 2px 8px rgba(217, 84, 30, 0.35) !important;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.35) !important;
     text-decoration: none !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
@@ -9855,4 +9969,221 @@ body.cookie-banner-active .cookie-floating-btn {
   }
   .stoerung-notfall-actions { flex-direction: column; }
   .stoerung-notfall-btn { justify-content: center; }
+}
+
+/* ==========================================================================
+   38. HOMEPAGE CLEAN TEXT HERO + 10-SERVICES DIRECTORY
+   ========================================================================== */
+.hero-section--text-layout {
+  background:
+    radial-gradient(ellipse 70% 55% at 88% 18%, rgba(217, 84, 30, 0.10) 0%, rgba(217, 84, 30, 0) 65%),
+    radial-gradient(ellipse 65% 60% at 12% 24%, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(165deg, #F6F2EA 0%, #EFE8D9 100%);
+  padding: 112px 24px 32px 24px;
+  min-height: clamp(640px, 92vh, 760px);
+}
+
+.hero-section--text-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.hero-section--text-layout .hero-content-panel {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 38px;
+  background: rgba(255, 255, 255, 0.80);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+}
+
+.hero-section--text-layout .hero-headline {
+  font-size: clamp(2.1rem, 2.8vw, 2.65rem);
+  line-height: 1.09;
+  margin-bottom: 28px;
+}
+
+/* Right Column: 10 Services Card */
+.hero-services-panel {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: var(--blur-strong);
+  -webkit-backdrop-filter: var(--blur-strong);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 32px;
+  box-shadow: var(--shadow-card);
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: heroCardFadeIn 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+  opacity: 0;
+}
+
+.hero-services-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+
+.hero-services-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-services-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-orange);
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(217, 84, 30, 0.09);
+  border: 1px solid rgba(217, 84, 30, 0.18);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.hero-services-all-link:hover {
+  background: var(--color-orange);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.hero-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.hero-service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(17, 17, 17, 0.06);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.hero-service-item:hover {
+  background: #FFFFFF;
+  border-color: rgba(217, 84, 30, 0.28);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px rgba(17, 17, 17, 0.06);
+}
+
+.hero-service-item:hover .dropdown-text strong {
+  color: var(--color-orange);
+}
+
+.hero-service-item .dropdown-num {
+  margin-top: 2px;
+}
+
+.hero-service-item .dropdown-text strong {
+  font-size: 0.82rem;
+  transition: color var(--transition-fast);
+}
+
+.hero-service-item .dropdown-text small {
+  font-size: 0.69rem;
+}
+
+@media (max-width: 1060px) {
+  .hero-main-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hero-section--text-layout {
+    min-height: auto;
+    padding: 106px 20px 28px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section--text-layout {
+    padding: 88px 16px 24px 16px !important;
+  }
+  .hero-services-panel {
+    border-radius: 22px;
+    padding: 18px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-services-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .hero-services-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .nav-actions .btn-nav-whatsapp,
+  .nav-actions .btn-nav-facebook {
+    padding: 0 7px !important;
+    font-size: 0.64rem !important;
+  }
+}
+
+/* Emergency Jump Button in Störung Card Header & Target Scroll Margin */
+#notfallHilfe {
+  scroll-margin-top: 96px;
+}
+
+.stoerung-header-emergency-action {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-stoerung-emergency-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: #B91C1C;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-stoerung-emergency-jump:hover {
+  background: #DC2626;
+  border-color: #DC2626;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
 }
