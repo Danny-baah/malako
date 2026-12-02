@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const config = { runtime: "nodejs20.x" };
+export const config = { runtime: "nodejs" };
 
 const MAX_BODY_KB = 4000;
 
