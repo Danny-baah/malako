@@ -35,6 +35,36 @@
   }
 })();
 
+async function serializeFilesForContactApi(files, maxTotalBytes = 2400000) {
+  if (!Array.isArray(files) || files.length === 0) return [];
+  let usedBytes = 0;
+  const serialized = [];
+
+  for (const f of files) {
+    const entry = { name: f.name, size: f.size, type: f.type };
+    if (typeof FileReader !== 'undefined' && f.size > 0 && usedBytes + f.size <= maxTotalBytes) {
+      try {
+        const b64 = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const res = String(reader.result || '');
+            const comma = res.indexOf(',');
+            resolve(comma !== -1 ? res.slice(comma + 1) : '');
+          };
+          reader.onerror = () => resolve('');
+          reader.readAsDataURL(f);
+        });
+        if (b64) {
+          entry.contentBase64 = b64;
+          usedBytes += f.size;
+        }
+      } catch (e) {}
+    }
+    serialized.push(entry);
+  }
+  return serialized;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initNavbarScroll();
   initMobileMenu();
@@ -1214,15 +1244,17 @@ function initInteractiveConfigurator() {
   // --------------------------------------------------------------------------
   // Form Submission
   // --------------------------------------------------------------------------
-  function submitConfiguratorInquiry() {
+  async function submitConfiguratorInquiry() {
     btnNext.disabled = true;
     btnNextText.textContent = 'Wird übermittelt...';
 
     const timestamp = new Date().toISOString();
     const formattedDate = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' });
     const refId = '#MLK-' + Math.floor(1000 + Math.random() * 9000);
+    const attachments = await serializeFilesForContactApi(state.files);
 
     const inquiryPayload = {
+      formType: 'Projektanfrage',
       referenceId: refId,
       customer: {
         firstName: state.contact.vorname,
@@ -1239,19 +1271,19 @@ function initInteractiveConfigurator() {
         scopeDetails: state.details,
         message: state.message || 'Keine zusätzliche Nachricht'
       },
-      attachments: state.files.map(f => ({ name: f.name, size: f.size, type: f.type })),
+      attachments,
       metadata: {
         submittedAt: timestamp,
         formattedDate: formattedDate,
-        recipient: 'kontakt@elektrotechnik-malawko.de'
+        recipient: 'info@ecvorschau.de'
       }
     };
 
-    console.log('--- MALAWKO INTERAKTIVE PROJEKTANFRAGE (STRUKTURIERTE E-MAIL DATEN) ---', inquiryPayload);
+    console.log('--- MALAWKO INTERAKTIVE PROJEKTANFRAGE AN info@ecvorschau.de ---', inquiryPayload);
 
     try {
       if (typeof fetch === 'function') {
-        fetch('/api/contact', {
+        await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(inquiryPayload)
@@ -1966,7 +1998,7 @@ function initStoerungForm() {
   }
 
   // Submission
-  function submitStoerungReport() {
+  async function submitStoerungReport() {
     isSubmitting = true;
     btnNext.disabled = true;
     btnNextText.textContent = 'Wird übermittelt...';
@@ -1995,13 +2027,15 @@ function initStoerungForm() {
     const refId = '#ST-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
 
     const isPvCategory = (state.category || '').toLowerCase().includes('photovoltaik');
+    const attachments = await serializeFilesForContactApi(state.files);
 
     const payload = {
+      formType: 'Störungsmeldung',
       subject: `Störungsmeldung ${refId}: ${state.category} – ${state.vorname} ${state.nachname} (${state.city})`,
       referenceId: refId,
       submittedAt: timestamp,
       formattedDate: formattedDate,
-      recipient: 'kontakt@elektrotechnik-malawko.de',
+      recipient: 'info@ecvorschau.de',
       customer: {
         name: `${state.vorname} ${state.nachname}`,
         vorname: state.vorname,
@@ -2031,12 +2065,12 @@ function initStoerungForm() {
         message: state.message,
         callbackRequested: state.callbackRequested,
         callbackTime: state.callbackRequested === 'Ja' ? state.callbackTime : 'Nicht gewünscht',
-        attachments: state.files.map(f => ({ name: f.name, size: f.size, type: f.type }))
+        attachments
       },
       privacyConsent: true
     };
 
-    console.log('--- STÖRUNGSMELDUNG AN kontakt@elektrotechnik-malawko.de ---', payload);
+    console.log('--- STÖRUNGSMELDUNG AN info@ecvorschau.de ---', payload);
 
     // Prepare mailto link for direct customer transmission or copy
     const mailSubject = encodeURIComponent(`Störungsmeldung ${refId}: ${state.category}`);
@@ -2079,13 +2113,13 @@ function initStoerungForm() {
       `Datenschutz-Einwilligung: Erteilt\n`;
 
     if (btnMailtoSummary) {
-      btnMailtoSummary.href = `mailto:kontakt@elektrotechnik-malawko.de?subject=${mailSubject}&body=${encodeURIComponent(mailBody)}`;
+      btnMailtoSummary.href = `mailto:info@ecvorschau.de?subject=${mailSubject}&body=${encodeURIComponent(mailBody)}`;
     }
 
-    // Try posting to /api/contact if available
+    // Post to /api/contact
     try {
       if (typeof fetch === 'function') {
-        fetch('/api/contact', {
+        await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -2681,7 +2715,8 @@ function initCallbackModal() {
         }
 
         const callbackPayload = {
-          recipient: 'kontakt@elektrotechnik-malawko.de',
+          formType: 'Rückrufanfrage',
+          recipient: 'info@ecvorschau.de',
           name: inputName.value.trim(),
           phone: inputPhone.value.trim(),
           preferredTime: hiddenTimeInput ? hiddenTimeInput.value : 'Schnellstmöglich',
@@ -2689,7 +2724,7 @@ function initCallbackModal() {
           timestamp: new Date().toISOString()
         };
 
-        console.log('--- RÜCKRUF-ANFRAGE GESENDET AN kontakt@elektrotechnik-malawko.de ---', callbackPayload);
+        console.log('--- RÜCKRUF-ANFRAGE GESENDET AN info@ecvorschau.de ---', callbackPayload);
 
         try {
           if (typeof fetch === 'function') {

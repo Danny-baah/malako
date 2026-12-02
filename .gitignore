@@ -14,3 +14,11 @@ scratch/
 .idea/
 
 _split_contact_pages.py
+
+# Node / Vercel / Env
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel/
+.local-mail-preview/

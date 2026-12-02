@@ -1704,16 +1704,31 @@
       }
 
       var payload = {
-        recipient: 'kontakt@elektrotechnik-malawko.de',
+        formType: 'Rückrufanfrage',
+        recipient: 'info@ecvorschau.de',
         subject: 'Neue Rückrufanfrage – Malawko Website',
         name: nameInp.value.trim(),
         phone: phoneInp.value.trim(),
-        time: timeInp ? timeInp.value : 'Schnellstmöglich',
+        preferredTime: timeInp ? timeInp.value : 'Schnellstmöglich',
         reason: reasonInp.value.trim(),
         submittedAt: new Date().toISOString()
       };
 
-      console.log('--- RÜCKRUFANFRAGE AN kontakt@elektrotechnik-malawko.de ---', payload);
+      console.log('--- RÜCKRUFANFRAGE AN info@ecvorschau.de ---', payload);
+
+      try {
+        if (typeof fetch === 'function') {
+          fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function(r) {
+            if (!r.ok) console.warn('[contact] HTTP', r.status);
+          }).catch(function(err) {
+            console.error('[contact] Netzwerkfehler:', err);
+          });
+        }
+      } catch (err) {}
 
       setTimeout(function() {
         var form = document.getElementById('callbackForm');
